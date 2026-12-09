@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Skills - My Portfolio{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="container">
+        <h1>My Skills</h1>
+        <p class="breadcrumb">Home > Skills</p>
+    </div>
+</div>
+
+<section class="skills-section">
+    <div class="container">
+        <div class="section-title">
+            <h2>Technical Expertise</h2>
+            <p class="section-subtitle">Technologies and tools I specialize in</p>
+        </div>
+        
+        <div class="skills-grid-detailed">
+            {% for category, skill_list in skills.items() %}
+            <div class="skill-category-card">
+                <h3 class="category-title">{{ category }}</h3>
+                <div class="skill-items-grid">
+                    {% for skill in skill_list %}
+                    <div class="skill-item-detailed">
+                        <div class="skill-icon">⭐</div>
+                        <p>{{ skill }}</p>
+                        <div class="skill-progress">
+                            <div class="progress-bar" style="width: {{ 70 + loop.index * 5 }}%"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="certifications-section">
+    <div class="container">
+        <h2 class="section-title">Certifications</h2>
+        
+        <div class="certifications-grid">
+            {% for cert in site_resume.certifications %}
+            <div class="certification-card">
+                <h3>{{ cert }}</h3>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}
