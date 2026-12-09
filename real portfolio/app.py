@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for, session, f
 from werkzeug.utils import secure_filename
 from functools import wraps
 import os
+import tempfile
 from datetime import datetime, timedelta
 import json
 from dotenv import load_dotenv
@@ -16,12 +17,16 @@ app.secret_key = os.getenv('SECRET_KEY', 'your_secret_key_here_change_in_product
 app.config['MAX_CONTENT_LENGTH'] = int(os.getenv('MAX_CONTENT_LENGTH', 16 * 1024 * 1024))
 app.config['ENV'] = os.getenv('FLASK_ENV', 'development')
 
-UPLOAD_FOLDER = os.getenv('UPLOAD_FOLDER', 'uploads')
+APP_DIR = os.path.dirname(os.path.abspath(__file__))
+DEFAULT_UPLOAD_FOLDER = os.path.join(
+    tempfile.gettempdir() if os.getenv('VERCEL') == '1' else APP_DIR,
+    'uploads'
+)
+UPLOAD_FOLDER = os.getenv('UPLOAD_FOLDER', DEFAULT_UPLOAD_FOLDER)
 ALLOWED_EXTENSIONS = {'pdf', 'txt', 'doc', 'docx', 'png', 'jpg', 'jpeg', 'gif'}
 
 # Create uploads folder if it doesn't exist
-if not os.path.exists(UPLOAD_FOLDER):
-    os.makedirs(UPLOAD_FOLDER)
+os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
